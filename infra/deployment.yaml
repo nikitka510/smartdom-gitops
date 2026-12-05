@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rules
+  namespace: gitops15
+  labels:
+    app: rules
+    org.bstu.course: "RSIOT"
+    org.bstu.student.id: "230229"
+    org.bstu.variant: "15"
+    org.bstu.slug: "230229-v15"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rules
+  template:
+    metadata:
+      labels:
+        app: rules
+        org.bstu.course: "RSIOT"
+        org.bstu.student.id: "230229"
+        org.bstu.variant: "15"
+        org.bstu.slug: "230229-v15"
+    spec:
+      containers:
+        - name: rules
+          image: ghcr.io/nikitka510/rules:bootstrap
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8095
+          env:
+            - name: STU_ID
+              value: "230229"
+            - name: STU_VARIANT
+              value: "15"
+            - name: ALERT_THRESHOLD_C
+              valueFrom:
+                configMapKeyRef:
+                  name: rules-config
+                  key: alert_threshold_c
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "300m"
+              memory: "128Mi"
