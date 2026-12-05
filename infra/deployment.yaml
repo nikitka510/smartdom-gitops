@@ -10,7 +10,7 @@ metadata:
     org.bstu.variant: "15"
     org.bstu.slug: "230229-v15"
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: rules
