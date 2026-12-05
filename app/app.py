@@ -61,6 +61,7 @@ class Handler(BaseHTTPRequestHandler):
                     "pod": socket.gethostname(),
                     "version": VERSION,
                     "variant": STU_VARIANT,
+                    "feature": "severity-v2",
                 },
             )
             return
