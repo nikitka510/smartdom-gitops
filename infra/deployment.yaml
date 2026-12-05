@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: rules
-          image: ghcr.io/nikitka510/rules:bootstrap
+          image: ghcr.io/nikitka510/rules:f41a90f804ce731c01951de3fc8fc7610913bdca
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
